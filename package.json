@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-livekit",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "LiveKit control-plane nodes for n8n: rooms, participants, SIP, agent dispatch, access tokens and webhook events",
 	"license": "MIT",
 	"homepage": "https://github.com/n8n-io/n8n-nodes-livekit#readme",

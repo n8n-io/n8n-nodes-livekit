@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-21)
 
+First release from n8n-io/n8n-nodes-livekit, for the verified community node program.
+
+- Input checks (security review, 2026-12-14): Access Token requires a room and caps the lifetime at one day; Server URL must be http, https, ws or wss without user info, query or fragment; SIP header names must be plain tokens and values carry no line breaks; Transfer To must be a sip:, sips: or tel: address.
 - Build, lint and release through `@n8n/node-cli`; publish from GitHub Actions with npm provenance.
 - Requests authenticate through the LiveKit API credential (`httpRequestWithAuthentication`). The credential signs a 60 s token with the grants of each request.
 - Trigger: Room Name Prefix and Participant Kind move into an Options collection.
