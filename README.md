@@ -55,6 +55,7 @@ expiry or body hash does not check out (401, no execution).
 | `n8n-node lint` (cloud-support rules) | see Known limits |
 | `scripts/smoke.js` against LiveKit server 1.13.11 (self-hosted) and LiveKit Cloud | 27 of 27 checks; re-run on self-hosted 2026-12-17 through the credential's `authenticate` |
 | Loaded into n8n 2.35.5 (self-hosted, regular mode) through `N8N_CUSTOM_EXTENSIONS` | credential test, action node and trigger work |
+| n8n 2.50.9 and 3.7.4 (testbeds, SQLite, regular mode, 2026-12-21), against LiveKit server 1.13.11 | 17 of 17 on each: credential test passes with the right secret and fails with a wrong one; Create Room, Get Many Rooms, Access Token and Delete Room in one workflow; the Trigger runs on a signed `room_started`, drops a room outside its prefix filter, and refuses an unsigned request and a signature for a different body (401). Loaded from the custom extensions folder, not as an installed community package |
 | Trigger with real LiveKit events (`application/webhook+json`) | signed events start executions, unsigned requests get 401 |
 | Browser participant joined with a token from the Access Token operation | update, room metadata, send data and remove work on it |
 | SIP dispatch: inbound trunk and dispatch rule created with the node, real inbound call routed | works |
