@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.2.0 (2026-12-21)
+## 0.2.1 (2026-12-21)
+
+- First published version. Same code as 0.2.0; adds `publishConfig.access: public`, which npm needs to publish a new package with provenance. 0.2.0 was tagged but never published.
+
+## 0.2.0 (2026-12-21, not published)
 
 First release from n8n-io/n8n-nodes-livekit, for the verified community node program.
 
