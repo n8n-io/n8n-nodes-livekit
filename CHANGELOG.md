@@ -7,6 +7,7 @@
 - Trigger: Room Name Prefix and Participant Kind move into an Options collection.
 - Themed light and dark icons in `icons/`.
 - API Key is a password field.
+- Lint: the trigger opts out of `webhook-lifecycle-complete`, agreed with Community Engineering. LiveKit has no webhook registration API (CE-4453 tracks an SDK opt-out).
 - SIP trunk digest auth moves into the LiveKit API credential (SIP Trunk Username and SIP Trunk Password). The separate `liveKitSipTrunkAuthApi` credential is removed; recreate any such login on the LiveKit API credential.
 
 ## 0.1.0

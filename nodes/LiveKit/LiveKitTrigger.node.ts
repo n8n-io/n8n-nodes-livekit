@@ -10,6 +10,7 @@ import { NodeConnectionTypes } from 'n8n-workflow';
 import { verifyWebhook } from './token';
 import { matches, participantKind, type LiveKitEvent } from './webhook';
 
+// eslint-disable-next-line @n8n/community-nodes/webhook-lifecycle-complete -- LiveKit has no webhook registration API; the user sets the URL in the LiveKit server config or project settings (CE-4453)
 export class LiveKitTrigger implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'LiveKit Trigger',
