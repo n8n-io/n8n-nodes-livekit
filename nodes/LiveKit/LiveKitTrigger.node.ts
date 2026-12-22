@@ -1,5 +1,6 @@
 import type {
 	IDataObject,
+	IHookFunctions,
 	INodeType,
 	INodeTypeDescription,
 	IWebhookFunctions,
@@ -10,7 +11,6 @@ import { NodeConnectionTypes } from 'n8n-workflow';
 import { verifyWebhook } from './token';
 import { matches, participantKind, type LiveKitEvent } from './webhook';
 
-// eslint-disable-next-line @n8n/community-nodes/webhook-lifecycle-complete -- LiveKit has no webhook registration API; the user sets the URL in the LiveKit server config or project settings (CE-4453)
 export class LiveKitTrigger implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'LiveKit Trigger',
@@ -97,6 +97,22 @@ export class LiveKitTrigger implements INodeType {
 				],
 			},
 		],
+	};
+
+	// LiveKit has no API to register a webhook; the user sets the URL in LiveKit (CE-4453).
+	// These report it as registered and do nothing.
+	webhookMethods = {
+		default: {
+			async checkExists(this: IHookFunctions): Promise<boolean> {
+				return true;
+			},
+			async create(this: IHookFunctions): Promise<boolean> {
+				return true;
+			},
+			async delete(this: IHookFunctions): Promise<boolean> {
+				return true;
+			},
+		},
 	};
 
 	async webhook(this: IWebhookFunctions): Promise<IWebhookResponseData> {

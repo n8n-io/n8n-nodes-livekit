@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 (unreleased)
+
+- Trigger: adds `webhookMethods` that report the webhook as registered and do nothing, so the package passes the community package scanner's `webhook-lifecycle-complete` check. LiveKit has no webhook registration API; the URL is still set in LiveKit. Replaces the inline lint opt-out, which the scanner ignores until n8n PR #48298 merges. Remove once CE-4453 lands.
+
 ## 0.2.1 (2026-12-21)
 
 - First published version. Same code as 0.2.0; adds `publishConfig.access: public`, which npm needs to publish a new package with provenance. 0.2.0 was tagged but never published.

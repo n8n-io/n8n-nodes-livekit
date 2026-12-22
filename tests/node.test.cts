@@ -296,3 +296,11 @@ test('digest trunk auth without a username or password in the credential fails c
 	ctx.getCredentials = async () => ({ ...creds, sipTrunkUsername: '', sipTrunkPassword: '' });
 	await assert.rejects(new LiveKit().execute.call(ctx as any), /SIP Trunk Username/);
 });
+
+test('trigger webhook methods report the webhook as registered and do nothing', async () => {
+	const methods = new LiveKitTrigger().webhookMethods.default;
+	const ctx = {} as any;
+	assert.equal(await methods.checkExists.call(ctx), true);
+	assert.equal(await methods.create.call(ctx), true);
+	assert.equal(await methods.delete.call(ctx), true);
+});
